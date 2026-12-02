@@ -45,5 +45,10 @@ jobs:
 
       - name: Test with pytest
         run: |
-          export PYTHONPATH="$PWD:$PWD/02_pytest:$PWD/03_coverage:$PWD/04_integration_testing:${PYTHONPATH}"
-          pytest --import-mode=importlib -v
+          set -e
+          for dir in 02_pytest 03_coverage 04_integration_testing; do
+            if [ -d "$dir" ]; then
+              echo "=== Running pytest in $dir ==="
+              (cd "$dir" && PYTHONPATH=. pytest -c ../../pyproject.toml --import-mode=importlib -v)
+            fi
+          done
