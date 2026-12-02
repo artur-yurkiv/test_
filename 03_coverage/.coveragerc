@@ -1,0 +1,16 @@
+[run]
+source = .
+branch = true
+
+[report]
+skip_empty = true
+omit =
+    test_*.py
+    *_test.py
+    */tests/*
+    */__init__.py
+    */.venv/*
+    */venv/*
+
+[html]
+directory = htmlcov
