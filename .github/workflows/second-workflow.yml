@@ -1,0 +1,29 @@
+name: Second Lab Workflow
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Режим запуску"
+        required: false
+        default: "normal"
+
+jobs:
+  first_job:
+    name: Run First Job
+    runs-on: ubuntu-latest
+    steps:
+      - name: First step
+        run: echo "First job running"
+
+  second_job:
+    name: Run Second Job
+    needs: first_job
+    runs-on: ubuntu-latest
+    steps:
+      - name: Second step
+        run: echo "Second job running"
+
+      - name: Conditional step
+        if: github.event.inputs.mode != 'normal'
+        run: echo "Special mode: ${{ github.event.inputs.mode }}"
