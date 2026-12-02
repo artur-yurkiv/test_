@@ -49,6 +49,6 @@ jobs:
           for dir in 02_pytest 03_coverage 04_integration_testing; do
             if [ -d "$dir" ]; then
               echo "=== Running pytest in $dir ==="
-              (cd "$dir" && PYTHONPATH=. pytest -c ../../pyproject.toml --import-mode=importlib -v)
+              PYTHONPATH="$PWD/$dir" pytest --import-mode=importlib -v "$dir"
             fi
           done
